@@ -306,26 +306,62 @@
         { translate: "0 0", scale: "1 1", rotate: spin ? "360deg" : "0deg" }
       ], { duration: spin ? 900 : 620, easing: "cubic-bezier(.3,.6,.3,1)" });
     }
-    // Block-break cracks: every click adds one stage (crack.png, 6 frames of 16px) over the avatar, then it hops.
-    // Only the click that finishes the crack makes it roll; the cracks reset as it rolls. They also heal after a pause.
-    const STAGES = 6;
-    let stage = 0, crack = null, heal = 0;
+    // Block-break cracks (crack.png, 6 frames of 16px over the avatar, like mining a block):
+    //  - a tap adds one stage, then the avatar hops;
+    //  - holding keeps adding stages until the block breaks;
+    //  - the click that finishes the crack, or the hold, makes it roll and the cracks reset.
+    // Cracks also heal after a pause.
+    const STAGES = 6, HOLD_AFTER = 220, HOLD_STEP = 150;
+    let stage = 0, crack = null, heal = 0, holdWait = 0, holdTick = 0, holding = false, pressed = false, heldThisPress = false;
     const clearCrack = () => { clearTimeout(heal); if (crack) crack.remove(); crack = null; stage = 0; };
-    function breakBlock() {
+    function showStage() {
       clearTimeout(heal);
       if (!crack) { crack = document.createElement("i"); crack.className = "crack"; art.append(crack); }
       crack.style.backgroundPosition = (stage / (STAGES - 1)) * 100 + "% 0";
       stage++;
       const broke = stage === STAGES;
+      if (!broke) heal = setTimeout(clearCrack, 2500);
+      return broke;
+    }
+    function snap(broke) {
       setTimeout(() => {
         pop(broke);
         if (broke) setTimeout(clearCrack, 260);
       }, 120);
-      if (!broke) heal = setTimeout(clearCrack, 2500);
     }
-    art.addEventListener("click", breakBlock);
+    function tap() { snap(showStage()); }
+    function holdStep() {
+      if (!holding) return;
+      if (showStage()) { holding = false; snap(true); return; }
+      holdTick = setTimeout(holdStep, HOLD_STEP);
+    }
+    function pressStart() {
+      if (pressed) return;
+      pressed = true; heldThisPress = false;
+      holdWait = setTimeout(() => { holding = heldThisPress = true; holdStep(); }, HOLD_AFTER);
+    }
+    function pressEnd() {
+      if (!pressed) return;
+      pressed = false;
+      clearTimeout(holdWait);
+      if (holding) { holding = false; clearTimeout(holdTick); }
+    }
+    art.addEventListener("pointerdown", (e) => { if (e.button === 0) pressStart(); });
+    window.addEventListener("pointerup", pressEnd);
+    window.addEventListener("pointercancel", pressEnd);
+    art.addEventListener("pointerleave", pressEnd);
+    art.addEventListener("contextmenu", (e) => e.preventDefault());
+    art.addEventListener("click", () => { if (heldThisPress) { heldThisPress = false; return; } tap(); });
     art.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); breakBlock(); }
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!e.repeat) pressStart();
+    });
+    art.addEventListener("keyup", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const wasHeld = heldThisPress;
+      pressEnd();
+      if (!wasHeld) tap();
     });
   }
 
