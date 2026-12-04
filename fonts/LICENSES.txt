@@ -1,0 +1,11 @@
+Fonts used on this site (both from FontSpace):
+
+Minecraft Regular / Minecraft Bold  (minecraft-regular.woff2, minecraft-bold.woff2)
+  License: Public Domain / free for commercial use, as listed on
+  https://www.fontspace.com/minecraft-font-f28180
+
+Minecraft Ten  (minecraft-ten.woff2)
+  License: Freeware, NON-COMMERCIAL, as listed on
+  https://www.fontspace.com/minecraft-ten-font-f40317
+  This site is free and non-commercial. If you ever sell anything here,
+  or add ads, check the license first or switch this font.
