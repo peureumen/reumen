@@ -60,9 +60,10 @@
       '<div class="wrap bar">' +
         '<a class="brand" href="' + BASE + '"><img class="brand-logo" src="' + BASE + 'title/reumen-mods-nav.png" alt="Reumen Mods" width="80" height="34"></a>' +
         '<nav class="nav" aria-label="Main">' +
-          '<a href="' + BASE + '#mods">Mods</a>' +
-          '<a href="' + BASE + '#install">Install</a>' +
-          '<a href="' + BASE + '#faq">FAQ</a>' +
+          '<a href="' + BASE + '#mods"><svg class="nav-ic" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h3v3H1zM5 1h2v3H5zM1 5h3v2H1zM5 5h2v2H5z"/></svg><span>Mods</span></a>' +
+          '<a href="' + BASE + '#install"><svg class="nav-ic" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2zM1 7h6v1H1z"/></svg><span>Install</span></a>' +
+          '<a href="' + BASE + '#faq"><svg class="nav-ic" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1H2zM1 1h2v1H1zM5 1h2v2H5zM4 3h2v1H4zM3 4h2v1H3zM3 6h2v2H3z"/></svg><span>FAQ</span></a>' +
+          '<a class="nav-discord" href="' + SITE.discordUrl + '" target="_blank" rel="noopener"><svg class="nav-ic" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 1h8v5H5v2L3 6H0zM2 3h1v1H2zM5 3h1v1H5z" fill-rule="evenodd"/></svg><span>Discord</span></a>' +
         '</nav>' +
         '<a class="btn btn-pink btn-sm bar-discord" href="' + SITE.discordUrl + '" target="_blank" rel="noopener">' + ICON.discord + '<span>Discord</span></a>' +
         '<button class="icon-btn theme-toggle" type="button"></button>' +
@@ -204,6 +205,18 @@
   window.addEventListener("pageshow", e => {
     if (e.persisted) document.querySelectorAll(".vt-thumb").forEach(n => n.classList.remove("vt-thumb"));
   });
+
+  // Mobile tab bar: highlight the section you're reading.
+  function tabSpy() {
+    const links = Array.from(document.querySelectorAll(".nav a[href*='#']"));
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    const map = new Map();
+    links.forEach((a) => { const s = document.getElementById(a.hash.slice(1)); if (s) map.set(s, a); });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { const a = map.get(e.target); if (a) a.classList.toggle("is-here", e.isIntersecting); });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    map.forEach((_, s) => io.observe(s));
+  }
 
   // Hero title: the letters drop in, MODS slides up, a white flash swaps the pieces for the single finished image.
   // Pieces only load for the animation; if anything fails the finished image simply shows.
@@ -378,6 +391,7 @@
     if (heroArt) pixelResolve(heroArt);
     playTitle();
     avatarToy();
+    tabSpy();
     const featuredHost = document.getElementById("featured");
     const grid = document.getElementById("mod-grid");
     if (!grid) return;
