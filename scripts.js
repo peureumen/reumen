@@ -53,7 +53,7 @@
     const header = el("header", "topbar");
     header.innerHTML =
       '<div class="wrap bar">' +
-        '<a class="brand" href="' + BASE + '"><img src="' + BASE + 'nav-icon.png" alt="" width="32" height="32"><span>Carmen</span></a>' +
+        '<a class="brand" href="' + BASE + '"><img class="brand-logo" src="' + BASE + 'title/reumen-mods-nav.png" alt="Reumen Mods" width="80" height="34"></a>' +
         '<nav class="nav" aria-label="Main">' +
           '<a href="' + BASE + '#mods">Mods</a>' +
           '<a href="' + BASE + '#install">Install</a>' +
@@ -200,6 +200,18 @@
     if (e.persisted) document.querySelectorAll(".vt-thumb").forEach(n => n.classList.remove("vt-thumb"));
   });
 
+  // Hero title: the letters drop in, MODS slides up, a white flash swaps the pieces for the single finished image.
+  // Pieces only load for the animation; if anything fails the finished image simply shows.
+  function playTitle() {
+    const title = document.querySelector(".logo-title");
+    if (!title || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const imgs = Array.from(title.querySelectorAll(".pc img"));
+    const ready = Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+    Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+      title.classList.add("logo-play");
+    });
+  }
+
   // Hero avatar: starts as a few big blocks and sharpens smoothly, like a world loading in.
   // The block size is eased every frame, so it runs at the screen's full refresh rate.
   function pixelResolve(box) {
@@ -272,6 +284,7 @@
   function renderHome() {
     const heroArt = document.querySelector(".hero-art.will-resolve");
     if (heroArt) pixelResolve(heroArt);
+    playTitle();
     const featuredHost = document.getElementById("featured");
     const grid = document.getElementById("mod-grid");
     if (!grid) return;

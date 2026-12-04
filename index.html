@@ -39,8 +39,10 @@
     try { t = localStorage.getItem("carmenTheme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     document.documentElement.dataset.theme = t;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("lt-wait");
   })();
 </script>
+<link rel="preload" href="title/reumen-mods.png" as="image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-base="./">
@@ -48,7 +50,7 @@
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
-      <h1 id="hero-title" aria-label="Carmen"><span class="ch" aria-hidden="true" style="--i:0">C</span><span class="ch" aria-hidden="true" style="--i:1">a</span><span class="ch" aria-hidden="true" style="--i:2">r</span><span class="ch" aria-hidden="true" style="--i:3">m</span><span class="ch" aria-hidden="true" style="--i:4">e</span><span class="ch" aria-hidden="true" style="--i:5">n</span></h1>
+      <h1 id="hero-title" class="logo-title" aria-label="Reumen Mods"><span class="lt-stage" aria-hidden="true"><span class="pc pc-0" style="left:0.0%;top:0.0%;width:19.043%;height:53.272%;--i:0"><img src="title/0-r.png" alt="" draggable="false"></span><span class="pc pc-1" style="left:14.844%;top:0.0%;width:18.555%;height:53.272%;--i:1"><img src="title/1-e.png" alt="" draggable="false"></span><span class="pc pc-2" style="left:29.834%;top:0.0%;width:17.969%;height:53.272%;--i:2"><img src="title/2-u.png" alt="" draggable="false"></span><span class="pc pc-3" style="left:45.068%;top:0.0%;width:22.998%;height:53.272%;--i:3"><img src="title/3-m.png" alt="" draggable="false"></span><span class="pc pc-4" style="left:64.844%;top:0.0%;width:18.457%;height:53.272%;--i:4"><img src="title/4-e2.png" alt="" draggable="false"></span><span class="pc pc-5" style="left:79.248%;top:0.0%;width:20.752%;height:53.272%;--i:5"><img src="title/5-n.png" alt="" draggable="false"></span><span class="pc pc-mods" style="left:16.699%;top:45.235%;width:66.602%;height:54.765%"><img src="title/mods.png" alt="" draggable="false"></span><span class="lt-full"><img src="title/reumen-mods.png" alt="" width="1400" height="595" fetchpriority="high" draggable="false"></span></span></h1>
       <p class="hero-lead">Free Minecraft mods for Fabric 26.3.</p>
       <p class="hero-sub">Effects, sound, HUD and building mods, plus ports of community favorites. Everything here is free to download.</p>
       <div class="actions">

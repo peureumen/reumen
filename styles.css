@@ -183,6 +183,7 @@ code {
   text-decoration: none;
 }
 .brand img { width: 32px; height: 32px; box-shadow: 0 0 0 2px var(--pink); }
+.brand img.brand-logo { width: auto; height: 34px; box-shadow: none; }
 .nav { display: flex; gap: 2px; }
 .nav a {
   padding: 8px 12px;
@@ -268,6 +269,33 @@ code {
   font-size: 128px;
   line-height: 1;
 }
+.hero h1.logo-title {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 2048 / 871;
+  margin: 0 0 24px;
+  font-size: 0;
+}
+.lt-stage, .pc, .lt-full { position: absolute; display: block; }
+.lt-stage { inset: 0; }
+.lt-full { inset: 0; }
+.logo-title img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+/* Default: the finished image. The pieces only appear while the intro plays (.logo-play). */
+.pc { visibility: hidden; }
+/* Wait for the intro without a flash of the finished image first (fails open after 4s). */
+.lt-wait .lt-full { visibility: hidden; animation: lt-show 0s 4s forwards; }
+.pc::after, .lt-full::after {
+  content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.pc-0::after { -webkit-mask-image: url(title/0-r.png); mask-image: url(title/0-r.png); }
+.pc-1::after { -webkit-mask-image: url(title/1-e.png); mask-image: url(title/1-e.png); }
+.pc-2::after { -webkit-mask-image: url(title/2-u.png); mask-image: url(title/2-u.png); }
+.pc-3::after { -webkit-mask-image: url(title/3-m.png); mask-image: url(title/3-m.png); }
+.pc-4::after { -webkit-mask-image: url(title/4-e2.png); mask-image: url(title/4-e2.png); }
+.pc-5::after { -webkit-mask-image: url(title/5-n.png); mask-image: url(title/5-n.png); }
+.pc-mods::after { -webkit-mask-image: url(title/mods.png); mask-image: url(title/mods.png); }
+.lt-full::after { -webkit-mask-image: url(title/reumen-mods.png); mask-image: url(title/reumen-mods.png); }
 .hero-lead { font: 400 32px/1.25 var(--display); margin-bottom: .6em; max-width: 20ch; }
 .hero-sub { max-width: 46ch; color: var(--muted); font-size: 20px; margin-bottom: 1.6em; }
 .hero-links { margin: 1.4em 0 0 3px; color: var(--muted); }
@@ -445,7 +473,6 @@ code {
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 36px 48px; }
-  .hero h1 { font-size: 96px; }
   .hero-art { justify-self: start; width: min(70%, 260px); }
   .mod-cols.has-main { grid-template-columns: 1fr; }
   .mod-cols.has-main .mod-side { position: static; }
@@ -458,8 +485,8 @@ code {
   .bar-discord { display: none; }
   .nav a { padding: 8px 7px; font-size: 16px; }
   .brand img { width: 28px; height: 28px; }
+  .brand img.brand-logo { width: auto; height: 30px; }
   .brand { font-size: 16px; }
-  .hero h1 { font-size: 72px; }
   .hero-lead { font-size: 24px; }
   .mod-head h1 { font-size: 40px; }
   .featured-name { font-size: 32px; }
@@ -497,17 +524,39 @@ code {
    ===================================================================== */
 @media (prefers-reduced-motion: no-preference) {
 
-  /* Arriving: the name drops in letter by letter, the avatar sharpens (see pixelResolve in scripts.js). */
-  .hero h1 .ch {
-    display: inline-block;
-    animation: place 640ms cubic-bezier(.2, .9, .25, 1.15) both;
-    animation-delay: calc(var(--i) * 70ms + 80ms);
+  /* Arriving: the letters fall into REUMEN, MODS slides up under them, then a white flash
+     swaps the pieces for the one finished image. Timeline (ms): letters 100-1450, MODS 1450-2100,
+     flash up 2150-2450, swap + flash down 2450-2950. */
+  .logo-play .pc { visibility: visible; animation-fill-mode: both; }
+  .logo-play .pc:not(.pc-mods) {
+    animation: lt-fall 760ms linear both, lt-vanish 0s 2450ms forwards;
+    animation-delay: calc(var(--i) * 130ms + 100ms), 2450ms;
   }
-  @keyframes place {
-    from { opacity: 0; transform: translateY(-.24em); }
-    60%  { opacity: 1; }
-    to   { opacity: 1; transform: none; }
+  .logo-play .pc-mods {
+    animation: lt-rise 650ms cubic-bezier(.2, .9, .25, 1.12) both, lt-vanish 0s 2450ms forwards;
+    animation-delay: 1450ms, 2450ms;
   }
+  .logo-play .pc::after { animation: lt-flash 300ms ease-in forwards; animation-delay: 2150ms; }
+  .logo-play .lt-full { visibility: hidden; animation: lt-show 0s 2450ms forwards; }
+  .logo-play .lt-full::after { opacity: 1; animation: lt-flash-out 500ms ease-out forwards; animation-delay: 2450ms; }
+  @keyframes lt-fall {
+    0%   { transform: translateY(-170%); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, .9, .6); }
+    8%   { opacity: 1; }
+    58%  { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+    74%  { transform: translateY(-9%); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+    88%  { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+    94%  { transform: translateY(-2.5%); animation-timing-function: ease-in; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes lt-rise {
+    from { transform: translateY(110%); opacity: 0; }
+    25%  { opacity: 1; }
+    to   { transform: none; opacity: 1; }
+  }
+  @keyframes lt-flash { to { opacity: 1; } }
+  @keyframes lt-flash-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes lt-vanish { to { visibility: hidden; } }
+  @keyframes lt-show { to { visibility: visible; } }
 
   /* Hovering a mod: the thumbnail floats like a dropped item. */
   .mod:hover .mod-art img,
