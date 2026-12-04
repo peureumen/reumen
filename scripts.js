@@ -295,13 +295,8 @@
       }
     }
 
-    let clicks = 0, lastClick = 0;
-    function pop() {
-      const now = performance.now();
-      clicks = now - lastClick < 700 ? clicks + 1 : 1;
-      lastClick = now;
+    function pop(spin) {
       burst();
-      const spin = clicks % 5 === 0;
       art.animate([
         { translate: "0 0", scale: "1 1", rotate: "0deg" },
         { translate: "0 4px", scale: "1.1 .88", rotate: "0deg", offset: 0.12 },
@@ -311,8 +306,8 @@
         { translate: "0 0", scale: "1 1", rotate: spin ? "360deg" : "0deg" }
       ], { duration: spin ? 900 : 620, easing: "cubic-bezier(.3,.6,.3,1)" });
     }
-    // Block-break cracks: every click adds one stage (crack.png, 6 frames of 16px) over the avatar,
-    // then the avatar hops as before. The cracks heal after a pause, and clear when the block breaks.
+    // Block-break cracks: every click adds one stage (crack.png, 6 frames of 16px) over the avatar, then it hops.
+    // Only the click that finishes the crack makes it roll; the cracks reset as it rolls. They also heal after a pause.
     const STAGES = 6;
     let stage = 0, crack = null, heal = 0;
     const clearCrack = () => { clearTimeout(heal); if (crack) crack.remove(); crack = null; stage = 0; };
@@ -323,7 +318,7 @@
       stage++;
       const broke = stage === STAGES;
       setTimeout(() => {
-        pop();
+        pop(broke);
         if (broke) setTimeout(clearCrack, 260);
       }, 120);
       if (!broke) heal = setTimeout(clearCrack, 2500);
