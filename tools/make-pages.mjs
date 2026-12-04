@@ -12,7 +12,7 @@ fs.mkdirSync(ROOT + "mods", { recursive: true });
 for (const m of githubMods) {
   const title = `${m.name} · Free Minecraft Mod for Fabric`;
   const desc = `${sentence(m.tagline)} Free download for Fabric, Minecraft ${SITE.mc}.`;
-  const pageUrl = `${URL_BASE}mods/${m.slug}.html`;
+  const pageUrl = `${URL_BASE}mods/${m.slug}`; // clean URL: GitHub Pages serves mods/<slug>.html at /mods/<slug>
   // Uses og/<slug>.png if you made one, otherwise falls back to the square thumbnail.
   const custom = fs.existsSync(`${ROOT}og/${m.slug}.png`);
   const image = custom ? `${URL_BASE}og/${m.slug}.png` : URL_BASE + m.thumbnail;
