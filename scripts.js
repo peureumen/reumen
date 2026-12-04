@@ -209,6 +209,93 @@
     const ready = Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
     Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => {
       title.classList.add("logo-play");
+      // Scroll the title out of view and back: the intro plays again.
+      if (!("IntersectionObserver" in window)) return;
+      let away = false;
+      new IntersectionObserver((entries) => {
+        const seen = entries[entries.length - 1].isIntersecting;
+        if (!seen) { away = true; return; }
+        if (!away) return;
+        away = false;
+        title.classList.remove("logo-play");
+        void title.offsetWidth; // restart every animation
+        title.classList.add("logo-play");
+      }).observe(title);
+    });
+  }
+
+  // Hero avatar toy: tilts toward the cursor, squishes when pressed, hops with a burst of pixels on click,
+  // and does a full spin on every 5th quick click. Keyboard (Enter/Space) works too.
+  function avatarToy() {
+    const art = document.querySelector(".hero-art");
+    if (!art) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    art.classList.add("toy");
+    art.setAttribute("role", "button");
+    art.setAttribute("tabindex", "0");
+    art.setAttribute("aria-label", "Carmen's avatar. Press to make it hop.");
+    if (calm) return;
+
+    const set = (rx, ry, s) => {
+      art.style.setProperty("--rx", rx + "deg");
+      art.style.setProperty("--ry", ry + "deg");
+      art.style.setProperty("--s", s);
+    };
+    let hover = false, down = false;
+    const base = () => (down ? 0.93 : hover ? 1.05 : 1);
+
+    art.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      hover = true;
+      const r = art.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      set((-ny * 16).toFixed(2), (nx * 16).toFixed(2), base());
+    });
+    art.addEventListener("pointerleave", () => { hover = false; down = false; set(0, 0, 1); });
+    art.addEventListener("pointerdown", () => { down = true; art.style.setProperty("--s", base()); });
+    window.addEventListener("pointerup", () => { if (down) { down = false; art.style.setProperty("--s", base()); } });
+
+    const colors = ["#ff8fc0", "#ffffff", "#ffd1e3", "#ff5fa8", "#c44ac4"];
+    function burst() {
+      const w = art.clientWidth, h = art.clientHeight;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("i");
+        p.className = "toy-px";
+        const size = 6 + Math.floor(Math.random() * 3) * 3;
+        p.style.cssText = "width:" + size + "px;height:" + size + "px;background:" + colors[i % colors.length] +
+          ";left:" + (w / 2 - size / 2) + "px;top:" + (h * 0.35) + "px";
+        art.append(p);
+        const ang = (-Math.PI / 2) + (Math.random() - 0.5) * Math.PI * 1.25;
+        const dist = 90 + Math.random() * 110;
+        const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+        p.animate([
+          { transform: "translate(0,0) scale(1)", opacity: 1 },
+          { transform: "translate(" + dx * 0.7 + "px," + dy + "px) scale(1)", opacity: 1, offset: 0.55 },
+          { transform: "translate(" + dx + "px," + (dy + 150) + "px) scale(.4)", opacity: 0 }
+        ], { duration: 650 + Math.random() * 350, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => p.remove();
+      }
+    }
+
+    let clicks = 0, lastClick = 0;
+    function pop() {
+      const now = performance.now();
+      clicks = now - lastClick < 700 ? clicks + 1 : 1;
+      lastClick = now;
+      burst();
+      const spin = clicks % 5 === 0;
+      art.animate([
+        { translate: "0 0", scale: "1 1", rotate: "0deg" },
+        { translate: "0 4px", scale: "1.1 .88", rotate: "0deg", offset: 0.12 },
+        { translate: "0 -34px", scale: ".92 1.1", rotate: spin ? "180deg" : "0deg", offset: 0.45 },
+        { translate: "0 0", scale: "1.12 .86", rotate: spin ? "360deg" : "0deg", offset: 0.75 },
+        { translate: "0 -6px", scale: ".97 1.04", rotate: spin ? "360deg" : "0deg", offset: 0.88 },
+        { translate: "0 0", scale: "1 1", rotate: spin ? "360deg" : "0deg" }
+      ], { duration: spin ? 900 : 620, easing: "cubic-bezier(.3,.6,.3,1)" });
+    }
+    art.addEventListener("click", pop);
+    art.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pop(); }
     });
   }
 
@@ -285,6 +372,7 @@
     const heroArt = document.querySelector(".hero-art.will-resolve");
     if (heroArt) pixelResolve(heroArt);
     playTitle();
+    avatarToy();
     const featuredHost = document.getElementById("featured");
     const grid = document.getElementById("mod-grid");
     if (!grid) return;

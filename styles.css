@@ -309,6 +309,15 @@ code {
     0 -4px 0 0 var(--pink), 0 4px 0 0 var(--pink), -4px 0 0 0 var(--pink), 4px 0 0 0 var(--pink),
     18px 18px 0 0 var(--hero-shadow);
 }
+.hero-art.toy { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+.hero-art.toy:focus-visible { outline: 4px solid var(--text); outline-offset: 8px; }
+.toy-px { position: absolute; z-index: 5; pointer-events: none; image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art.toy {
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+  }
+}
 .hero-art img { width: 100%; height: 100%; object-fit: cover; }
 .resolve-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; transition: opacity .25s ease; }
 /* The photo waits for the pixel-in; if scripts fail it still shows after 2.5s. */
@@ -539,6 +548,9 @@ code {
   .logo-play .pc::after { animation: lt-flash 300ms ease-in forwards; animation-delay: 2150ms; }
   .logo-play .lt-full { visibility: hidden; animation: lt-show 0s 2450ms forwards; }
   .logo-play .lt-full::after { opacity: 1; animation: lt-flash-out 500ms ease-out forwards; animation-delay: 2450ms; }
+  /* Idle: after the swap the logo hovers up and down, always above its resting spot so it never touches the text below. */
+  .logo-play .lt-stage { animation: lt-float 3.2s ease-in-out 2950ms infinite alternate; }
+  @keyframes lt-float { from { transform: translateY(0); } to { transform: translateY(-14px); } }
   @keyframes lt-fall {
     0%   { transform: translateY(-170%); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, .9, .6); }
     8%   { opacity: 1; }
