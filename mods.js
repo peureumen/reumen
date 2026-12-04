@@ -28,7 +28,7 @@ const SITE = {
   loader: "Fabric",
   fabricApiUrl: "https://modrinth.com/mod/fabric-api",
   fabricInstallerUrl: "https://fabricmc.net/use/installer/",
-  discordUrl: "https://discord.gg/f4UkRFBQJy",
+  discordUrl: "https://discord.gg/wUMDkfGpWT",
   tiktokUrl: "https://www.tiktok.com/@gduckmc",
   youtubeUrl: "https://www.youtube.com/@GDuck",
   // The mod shown in the big "Featured" card on the home page.
