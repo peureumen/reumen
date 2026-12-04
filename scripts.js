@@ -48,6 +48,11 @@
     return root.dataset.theme === "light" ? "light" : "dark";
   }
 
+  // Images and canvases can't be dragged out of the page (covers ones added later too).
+  document.addEventListener("dragstart", (e) => {
+    if (e.target instanceof Element && e.target.closest("img, canvas")) e.preventDefault();
+  });
+
   // ---------- shared header + footer ----------
   function buildChrome() {
     const header = el("header", "topbar");

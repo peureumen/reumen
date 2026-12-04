@@ -143,6 +143,7 @@ code {
   overflow-wrap: anywhere;
 }
 .muted { color: var(--muted); }
+img, canvas { -webkit-user-drag: none; user-select: none; }
 [hidden] { display: none !important; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
@@ -283,7 +284,8 @@ code {
 /* Default: the finished image. The pieces only appear while the intro plays (.logo-play). */
 .pc { visibility: hidden; }
 /* Wait for the intro without a flash of the finished image first (fails open after 4s). */
-.lt-wait .lt-full { visibility: hidden; animation: lt-show 0s 4s forwards; }
+.lt-wait .lt-full { visibility: hidden; animation: lt-failopen 0s 4s forwards; }
+@keyframes lt-failopen { to { visibility: visible; } }
 .pc::after, .lt-full::after {
   content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
