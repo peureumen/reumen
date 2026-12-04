@@ -15,7 +15,7 @@
   }
 
   const ICON = {
-    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>',
+    download: '<svg viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v3H3zM1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3zM0 6h1v1H0zM7 6h1v1H7zM0 7h8v1H0z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v6H4V6h6"/></svg>',
     discord: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>',
@@ -288,11 +288,11 @@
       const body = el("div", "featured-body");
       const name = el("h3", "featured-name");
       const link = el("a", "", featured.name);
-      link.href = "mods/" + featured.slug + ".html";
+      link.href = "mods/" + featured.slug;
       name.append(link);
       const actions = el("div", "actions");
       const more = el("a", "btn btn-quiet", "Details");
-      more.href = "mods/" + featured.slug + ".html";
+      more.href = "mods/" + featured.slug;
       featuredDownload = el("a", "btn btn-go");
       featuredDownload.href = "https://github.com/" + featured.repo + "/releases/tag/" + featured.tag;
       featuredDownload.target = "_blank";
@@ -317,9 +317,10 @@
     const statNodes = {};
     githubMods.forEach(mod => {
       const card = el("a", "block mod");
-      card.href = "mods/" + mod.slug + ".html";
+      card.href = "mods/" + mod.slug;
       const body = el("span", "mod-body");
       const stat = el("span", "mod-stat");
+      stat.setAttribute("role", "img");
       stat.hidden = true;
       statNodes[mod.slug] = stat;
       body.append(
@@ -328,8 +329,9 @@
         el("span", "mod-foot")
       );
       const foot = body.querySelector(".mod-foot");
-      (mod.tags || []).forEach(t => foot.append(el("span", "chip chip-tag", t)));
-      foot.append(stat);
+      const tagGroup = el("span", "mod-tags");
+      (mod.tags || []).forEach(t => tagGroup.append(el("span", "chip chip-tag", t)));
+      foot.append(tagGroup, stat);
       const art = thumb(mod, "mod-art", 320);
       card.append(art, body);
       travelOnClick(card, art);
@@ -344,7 +346,10 @@
           const s = summarize(list, mod);
           const stat = statNodes[mod.slug];
           if (stat && s.downloads > 0) {
-            stat.textContent = compact(s.downloads) + " downloads";
+            const label = s.downloads.toLocaleString() + " downloads";
+            stat.setAttribute("aria-label", label);
+            stat.title = label;
+            stat.innerHTML = ICON.download + "<span>" + compact(s.downloads) + "</span>";
             stat.hidden = false;
           }
           if (mod === githubMods.find(m => m.slug === SITE.featured) && featuredDownload && s.jar) {
@@ -492,7 +497,7 @@
     pager.setAttribute("aria-label", "More mods");
     [[prev, "Previous"], [next, "Next"]].forEach(([m, label], i) => {
       const a = el("a", "pager-link" + (i ? " is-next" : ""));
-      a.href = BASE + "mods/" + m.slug + ".html";
+      a.href = BASE + "mods/" + m.slug;
       a.append(el("span", "pager-label", label), el("span", "pager-name", m.name));
       pager.append(a);
     });

@@ -3,6 +3,8 @@
 The source for Carmen's GitHub Pages site: free Fabric mods for Minecraft 26.3.
 Live at https://peureumen.github.io/reumen/
 
+Mod pages use clean addresses, e.g. `/mods/audify` (GitHub Pages serves `mods/audify.html` there). All links and link-preview tags already use that form. To preview locally, use a server that supports clean URLs, such as `npx serve`; plain `python -m http.server` needs the `.html` ending.
+
 It's plain HTML, CSS and JavaScript. There is no build step, so pushing to the branch GitHub Pages serves is all it takes.
 
 ## Add or change a mod

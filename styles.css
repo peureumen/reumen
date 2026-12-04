@@ -227,7 +227,7 @@ code {
     calc(var(--px) * -1) 0 0 0 var(--b-bd),
     var(--px) 0 0 0 var(--b-bd),
     inset 0 3px 0 0 var(--b-shade); }
-.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
 .btn-go { --b-bg: var(--go); --b-bd: var(--go-bd); --b-fg: var(--on-go); --b-hi: rgba(255, 255, 255, .3); --b-shade: rgba(0, 0, 0, .22); }
 .btn-pink { --b-bg: var(--pink); --b-bd: var(--pink-bd); --b-fg: var(--on-pink); --b-hi: rgba(255, 255, 255, .4); --b-shade: rgba(120, 30, 80, .25); }
 .btn-quiet:hover { filter: none; background: var(--surface); --b-bd: var(--pink); }
@@ -317,8 +317,10 @@ code {
   color: var(--muted); font-size: 16px; line-height: 1.4;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.mod-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; padding-top: 8px; }
-.mod-stat { margin-left: auto; color: var(--muted); font-size: 16px; }
+.mod-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+.mod-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.mod-stat { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-right: 2px; color: var(--muted); font-size: 16px; line-height: 1; white-space: nowrap; }
+.mod-stat svg { width: 16px; height: 16px; }
 .thumb-fallback {
   display: grid; place-items: center;
   background: var(--surface-2); color: var(--muted);

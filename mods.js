@@ -8,7 +8,7 @@
 //      to <slug>.html and find-and-replace the old slug, name and tagline.
 //
 // Fields
-//   slug         file name; the page lives at /mods/<slug>.html
+//   slug         file name; mods/<slug>.html is served at /mods/<slug>
 //   name         display name
 //   tagline      one line, shown on the card and at the top of the page
 //   tags         short labels shown on the card (e.g. "VFX", "Port")
