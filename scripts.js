@@ -200,32 +200,43 @@
     if (e.persisted) document.querySelectorAll(".vt-thumb").forEach(n => n.classList.remove("vt-thumb"));
   });
 
-  // Hero avatar: starts as a few big blocks and sharpens in steps, like a world loading in.
+  // Hero avatar: starts as a few big blocks and sharpens smoothly, like a world loading in.
+  // The block size is eased every frame, so it runs at the screen's full refresh rate.
   function pixelResolve(box) {
     const img = box.querySelector("img");
     const finish = () => box.classList.remove("will-resolve");
     if (!img || calm) return finish();
     const run = () => {
-      const size = 128;
+      const size = 256, from = 6, delay = 150, duration = 1000;
       const canvas = el("canvas", "resolve-canvas");
       canvas.width = canvas.height = size;
       canvas.setAttribute("aria-hidden", "true");
       const ctx = canvas.getContext("2d");
       const tmp = document.createElement("canvas");
-      const stages = [8, 16, 32, 64];
-      let i = 0;
+      const tctx = tmp.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
       box.append(canvas);
-      const step = () => {
-        const n = stages[i++];
+      let last = 0, start = null;
+      const paint = n => {
         tmp.width = tmp.height = n;
-        tmp.getContext("2d").drawImage(img, 0, 0, n, n);
-        ctx.imageSmoothingEnabled = false;
+        tctx.drawImage(img, 0, 0, n, n);
         ctx.clearRect(0, 0, size, size);
         ctx.drawImage(tmp, 0, 0, size, size);
-        if (i < stages.length) setTimeout(step, 120);
-        else setTimeout(() => { finish(); canvas.remove(); }, 120);
+        last = n;
       };
-      setTimeout(step, 200);
+      const frame = now => {
+        if (start === null) start = now + delay;
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        const eased = 1 - Math.pow(1 - t, 3);
+        // grow exponentially so every doubling of detail takes the same time
+        const n = Math.round(from * Math.pow(size / from, eased));
+        if (n !== last) paint(n);
+        if (t < 1) return requestAnimationFrame(frame);
+        finish();
+        canvas.style.opacity = "0";
+        setTimeout(() => canvas.remove(), 300);
+      };
+      requestAnimationFrame(frame);
     };
     if (img.complete && img.naturalWidth) run();
     else {
