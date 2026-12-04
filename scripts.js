@@ -298,7 +298,7 @@
     let clicks = 0, lastClick = 0;
     function pop() {
       const now = performance.now();
-      clicks = now - lastClick < 700 ? clicks + 1 : 1;
+      clicks = now - lastClick < 1800 ? clicks + 1 : 1;
       lastClick = now;
       burst();
       const spin = clicks % 5 === 0;
@@ -311,9 +311,26 @@
         { translate: "0 0", scale: "1 1", rotate: spin ? "360deg" : "0deg" }
       ], { duration: spin ? 900 : 620, easing: "cubic-bezier(.3,.6,.3,1)" });
     }
-    art.addEventListener("click", pop);
+    // Block-break cracks: six stages (crack.png, 16px each) play over the avatar, then it hops as before.
+    const STAGES = 6, STAGE_MS = [120, 100, 90, 80, 70, 60];
+    let cracking = false;
+    function breakBlock() {
+      if (cracking) return;
+      cracking = true;
+      const crack = document.createElement("i");
+      crack.className = "crack";
+      art.append(crack);
+      let stage = 0;
+      const next = () => {
+        if (stage === STAGES) { crack.remove(); cracking = false; pop(); return; }
+        crack.style.backgroundPosition = (stage / (STAGES - 1)) * 100 + "% 0";
+        setTimeout(next, STAGE_MS[stage++]);
+      };
+      next();
+    }
+    art.addEventListener("click", breakBlock);
     art.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pop(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); breakBlock(); }
     });
   }
 

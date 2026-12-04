@@ -315,6 +315,7 @@ img, canvas { -webkit-user-drag: none; user-select: none; }
 .hero-art.toy { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
 .hero-art.toy:focus-visible { outline: 4px solid var(--text); outline-offset: 8px; }
 .toy-px { position: absolute; z-index: 5; pointer-events: none; image-rendering: pixelated; }
+.crack { position: absolute; inset: 0; z-index: 4; pointer-events: none; image-rendering: pixelated; background: url(crack.png) 0 0 / 600% 100% no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-art.toy {
     transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
