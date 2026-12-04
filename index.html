@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carmen · Free Minecraft Mods for Fabric</title>
+<meta name="description" content="Free Fabric mods for Minecraft 26.3 by Carmen: effects, sound, HUD and building mods, plus ports of community favorites. Every download is free.">
+<meta name="theme-color" content="#f4a9c6">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://peureumen.github.io/reumen/">
+
+<!-- Link preview (Discord, Twitter/X, iMessage, Slack, ...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carmen">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Carmen · Free Minecraft Mods for Fabric">
+<meta property="og:description" content="Free Fabric mods for Minecraft 26.3: effects, sound, HUD and building mods, plus ports of community favorites.">
+<meta property="og:url" content="https://peureumen.github.io/reumen/">
+<meta property="og:image" content="https://peureumen.github.io/reumen/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carmen's Minecraft avatar next to the name Carmen and a row of her eight free Fabric mods.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Carmen · Free Minecraft Mods for Fabric">
+<meta name="twitter:description" content="Free Fabric mods for Minecraft 26.3: effects, sound, HUD and building mods.">
+<meta name="twitter:image" content="https://peureumen.github.io/reumen/og-image.png">
+<meta name="twitter:image:alt" content="Carmen's Minecraft avatar next to the name Carmen and a row of her eight free Fabric mods.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Carmen","url":"https://peureumen.github.io/reumen/","description":"Free Fabric mods for Minecraft 26.3 by Carmen.","author":{"@type":"Person","name":"Carmen"}}</script>
+
+<link rel="icon" type="image/png" href="nav-icon.png">
+<link rel="apple-touch-icon" href="carmenicon.png">
+<link rel="preload" href="fonts/minecraft-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/minecraft-ten.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Set the theme before first paint (saved choice, otherwise the visitor's system setting).
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("carmenTheme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-base="./">
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title" aria-label="Carmen"><span class="ch" aria-hidden="true" style="--i:0">C</span><span class="ch" aria-hidden="true" style="--i:1">a</span><span class="ch" aria-hidden="true" style="--i:2">r</span><span class="ch" aria-hidden="true" style="--i:3">m</span><span class="ch" aria-hidden="true" style="--i:4">e</span><span class="ch" aria-hidden="true" style="--i:5">n</span></h1>
+      <p class="hero-lead">Free Minecraft mods for Fabric 26.3.</p>
+      <p class="hero-sub">Effects, sound, HUD and building mods, plus ports of community favorites. Everything here is free to download.</p>
+      <div class="actions">
+        <a class="btn btn-go btn-lg" href="#mods">Browse the mods</a>
+        <a class="btn btn-pink btn-lg" href="https://discord.gg/f4UkRFBQJy" data-site-link="discordUrl" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+      <p class="hero-links">
+        Also on
+        <a href="https://www.youtube.com/@GDuck" data-site-link="youtubeUrl" target="_blank" rel="noopener">YouTube</a>
+        and
+        <a href="https://www.tiktok.com/@gduckmc" data-site-link="tiktokUrl" target="_blank" rel="noopener">TikTok</a>
+      </p>
+    </div>
+    <div class="hero-art will-resolve">
+      <img src="carmenicon.png" alt="Carmen's Minecraft avatar: a pink blocky head with a white flower crown" width="512" height="512" fetchpriority="high">
+    </div>
+  </section>
+
+  <div class="wrap stack">
+    <section id="featured-section" aria-label="Featured mod">
+      <div id="featured" aria-live="polite"></div>
+    </section>
+
+    <section id="mods" class="section" aria-labelledby="mods-title">
+      <div class="section-head">
+        <h2 id="mods-title">All mods</h2>
+        <p class="muted"><span id="mod-count">8</span> mods, all Fabric 26.3</p>
+      </div>
+      <div id="mod-grid" class="grid"></div>
+      <noscript><p class="notice">The mod list needs JavaScript. You can also find every download on <a href="https://github.com/peureumen/mods/releases">GitHub</a>.</p></noscript>
+    </section>
+
+    <section id="install" class="section" aria-labelledby="install-title">
+      <div class="section-head">
+        <h2 id="install-title">How to install a mod</h2>
+      </div>
+      <div class="block prose install-block">
+        <ol class="steps">
+          <li>
+            <strong>Set up Fabric.</strong>
+            Install Minecraft 26.3, then add the
+            <a href="https://fabricmc.net/use/installer/" data-site-link="fabricInstallerUrl" target="_blank" rel="noopener">Fabric Loader</a>
+            and
+            <a href="https://modrinth.com/mod/fabric-api" data-site-link="fabricApiUrl" target="_blank" rel="noopener">Fabric API</a>.
+            You only do this once.
+          </li>
+          <li>
+            <strong>Download a mod.</strong>
+            Open any mod above and press the green download button. You get a <code>.jar</code> file.
+          </li>
+          <li>
+            <strong>Put it in your mods folder.</strong>
+            Drop the file into the folder for your system, then start Minecraft with the Fabric profile.
+          </li>
+        </ol>
+        <dl class="paths">
+          <div><dt>Windows</dt><dd><code>%appdata%\.minecraft\mods</code></dd></div>
+          <div><dt>macOS</dt><dd><code>~/Library/Application Support/minecraft/mods</code></dd></div>
+          <div><dt>Linux</dt><dd><code>~/.minecraft/mods</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="block faq">
+        <details><summary>Are the mods really free?</summary><div class="answer">Yes. Every mod here is free to download. There are no paid tiers, bundles or checkout steps.</div></details>
+        <details><summary>Which Minecraft version do they need?</summary><div class="answer">Minecraft Java Edition 26.3 with the Fabric Loader and Fabric API. Each mod page lists anything extra it needs.</div></details>
+        <details><summary>Where do the downloads come from?</summary><div class="answer">Straight from each mod's GitHub release. The download button on a mod page always points at the newest file.</div></details>
+        <details><summary>Are the ports official?</summary><div class="answer">No. Mods marked Port are unofficial Java ports of work by other creators. Each page credits the original and says so plainly.</div></details>
+        <details><summary>Something isn't working. Where do I ask?</summary><div class="answer">Join the <a href="https://discord.gg/f4UkRFBQJy" data-site-link="discordUrl" target="_blank" rel="noopener">Discord</a> and ask there. Mention the mod name and your Minecraft and Fabric versions.</div></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="mods.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
